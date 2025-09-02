@@ -1,6 +1,7 @@
 ﻿using Application.Models;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using System.Reflection;
 
 namespace Application;
 
@@ -11,6 +12,7 @@ public static class ConfigureServices
         services.AddOptions();
         services.Configure<AISettings>(configuration.GetSection("AI"));
         services.Configure<ZammadSettings>(configuration.GetSection("Zammad"));
+        services.AddAutoMapper(Assembly.GetExecutingAssembly());
         return services;
     }
 }
