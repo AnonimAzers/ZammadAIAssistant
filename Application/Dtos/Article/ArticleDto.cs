@@ -28,7 +28,7 @@ namespace Application.Dtos.Article
         public int TicketId { get; init; }
         public object? TimeUnit { get; init; }
         public string? To { get; init; }
-        public string? Type { get; init; }
+        public string Type { get; init; }
         public int TypeId { get; init; }
         public DateTime UpdatedAt { get; init; }
         public UserDto? UpdatedBy { get; init; }
