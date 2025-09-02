@@ -1,4 +1,5 @@
 using Application;
+using Infrastructure;
 using Microsoft.OpenApi.Models;
 using Newtonsoft.Json.Serialization;
 
@@ -23,6 +24,7 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 builder.Services.AddApplicationServices(builder.Configuration);
+builder.Services.AddInfrastructureServices(builder.Configuration);
 
 var app = builder.Build();
 
