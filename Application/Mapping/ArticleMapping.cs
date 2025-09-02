@@ -8,6 +8,8 @@ namespace Application.Mapping
     {
         public ArticleMapping() {
             CreateMap<ArticleDto, Article>();
+            CreateMap<Article, ArticleSendDto>()
+                .ForMember(dest => dest.Sender, opt => opt.MapFrom(src => "Agent"));
         }
     }
 }

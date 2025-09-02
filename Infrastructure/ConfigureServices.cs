@@ -11,6 +11,11 @@ public static class ConfigureServices
 {
     public static IServiceCollection AddInfrastructureServices(this IServiceCollection services, IConfiguration configuration)
     {
+        services.AddHttpClient<IZammadAPIService, ZammadApiService>((provider, client) =>
+        {
+            var settings = provider.GetRequiredService<IOptions<ZammadSettings>>().Value;
+            client.BaseAddress = new Uri(settings.BaseUrl);
+        });
 
         services.AddHttpClient<IAssistantService, AssistantService>((provider, client) =>
         {
