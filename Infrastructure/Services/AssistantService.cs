@@ -21,7 +21,7 @@ namespace Infrastructure.Services
 
         public async Task<string> GetAnswerAsync(List<Article> articles)
         {
-            var requestBody = OpenAICreateBody.CreateOpenAIBody(_settings.ModelName, articles[0].Body);
+            var requestBody = OpenAICreateBody.CreateOpenAIBody(_settings.ModelName, articles[0].Body, Prompt: _settings.Prompt);
             var content = new StringContent(requestBody, Encoding.UTF8, "application/json");
 
             using var response = await _httpClient.PostAsync("", content);
